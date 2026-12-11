@@ -13,6 +13,7 @@ from .constants import (
     DATA_CLIENT,
     DATA_COORDINATOR,
     DATA_ENTRIES,
+    PARAM_FAST_HT_WTER,
     PARAM_POW,
     PARAM_QUIET,
 )
@@ -40,6 +41,14 @@ async def async_setup_entry(
                 param_key=PARAM_QUIET,
                 translation_key="quiet_mode_control",
                 unique_id_key="quiet_mode_switch",
+            ),
+            GreeVersatiParamSwitch(
+                coordinator,
+                device_id,
+                client,
+                param_key=PARAM_FAST_HT_WTER,
+                translation_key="fast_hot_water_control",
+                unique_id_key="fast_hot_water_switch",
             ),
         ]
     )

@@ -51,6 +51,9 @@
       },
       "quiet_mode_control": {
         "name": "Quiet mode"
+      },
+      "fast_hot_water_control": {
+        "name": "Fast hot water"
       }
     },
     "select": {
@@ -105,9 +108,6 @@
       },
       "antifreeze": {
         "name": "Antifreeze"
-      },
-      "fast_hot_water": {
-        "name": "Fast hot water"
       }
     }
   }
