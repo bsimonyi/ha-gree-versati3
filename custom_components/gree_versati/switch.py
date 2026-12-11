@@ -14,6 +14,7 @@ from .constants import (
     DATA_COORDINATOR,
     DATA_ENTRIES,
     PARAM_POW,
+    PARAM_QUIET,
 )
 from .coordinator import GreeVersatiCoordinator
 from .entity import GreeVersatiEntity
@@ -26,13 +27,20 @@ async def async_setup_entry(
 ) -> None:
     """Set up switch entities."""
     runtime_data = hass.data[entry.domain][DATA_ENTRIES][entry.entry_id]
+    coordinator = runtime_data[DATA_COORDINATOR]
+    device_id = entry.data[CONF_DEVICE_ID]
+    client = runtime_data[DATA_CLIENT]
     async_add_entities(
         [
-            GreeVersatiPowerSwitch(
-                runtime_data[DATA_COORDINATOR],
-                entry.data[CONF_DEVICE_ID],
-                runtime_data[DATA_CLIENT],
-            )
+            GreeVersatiPowerSwitch(coordinator, device_id, client),
+            GreeVersatiParamSwitch(
+                coordinator,
+                device_id,
+                client,
+                param_key=PARAM_QUIET,
+                translation_key="quiet_mode_control",
+                unique_id_key="quiet_mode_switch",
+            ),
         ]
     )
 
@@ -75,4 +83,48 @@ class GreeVersatiPowerSwitch(GreeVersatiEntity, SwitchEntity):
     async def async_turn_off(self, **kwargs: object) -> None:
         """Turn off power."""
         await self._client.async_set({PARAM_POW: 0})
+        await self.coordinator.async_request_refresh()
+
+
+class GreeVersatiParamSwitch(GreeVersatiEntity, SwitchEntity):
+    """On/off switch for a 0/1 protocol parameter."""
+
+    def __init__(
+        self,
+        coordinator: GreeVersatiCoordinator,
+        device_id: str,
+        client: GreeVersatiProtocolClient,
+        *,
+        param_key: str,
+        translation_key: str,
+        unique_id_key: str,
+    ) -> None:
+        super().__init__(
+            coordinator,
+            device_id,
+            param_key,
+            unique_id_key=unique_id_key,
+        )
+        self._client = client
+        self._attr_translation_key = translation_key
+
+    @property
+    def is_on(self) -> bool | None:
+        """Return switch state."""
+        value = (self.coordinator.data or {}).get(self._param_key)
+        if value is None:
+            return None
+        try:
+            return bool(int(value))
+        except (TypeError, ValueError):
+            return bool(value)
+
+    async def async_turn_on(self, **kwargs: object) -> None:
+        """Set the parameter to 1."""
+        await self._client.async_set({self._param_key: 1})
+        await self.coordinator.async_request_refresh()
+
+    async def async_turn_off(self, **kwargs: object) -> None:
+        """Set the parameter to 0."""
+        await self._client.async_set({self._param_key: 0})
         await self.coordinator.async_request_refresh()
