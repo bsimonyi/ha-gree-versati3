@@ -45,6 +45,22 @@ async def async_setup_entry(
     )
 
 
+async def _async_set_and_update(
+    entity: GreeVersatiPowerSwitch | GreeVersatiParamSwitch, key: str, value: int
+) -> None:
+    """Write a parameter, then show the new value right away.
+
+    The device accepts the write immediately, but a coordinator refresh right
+    after it is debounced and the UI would flip back to the old state until the
+    next poll. Updating the coordinator data locally avoids that; the regular
+    poll keeps it in sync with the device.
+    """
+    await entity._client.async_set({key: value})
+    data = dict(entity.coordinator.data or {})
+    data[key] = value
+    entity.coordinator.async_set_updated_data(data)
+
+
 class GreeVersatiPowerSwitch(GreeVersatiEntity, SwitchEntity):
     """Power control switch."""
 
@@ -77,13 +93,11 @@ class GreeVersatiPowerSwitch(GreeVersatiEntity, SwitchEntity):
 
     async def async_turn_on(self, **kwargs: object) -> None:
         """Turn on power."""
-        await self._client.async_set({PARAM_POW: 1})
-        await self.coordinator.async_request_refresh()
+        await _async_set_and_update(self, PARAM_POW, 1)
 
     async def async_turn_off(self, **kwargs: object) -> None:
         """Turn off power."""
-        await self._client.async_set({PARAM_POW: 0})
-        await self.coordinator.async_request_refresh()
+        await _async_set_and_update(self, PARAM_POW, 0)
 
 
 class GreeVersatiParamSwitch(GreeVersatiEntity, SwitchEntity):
@@ -121,10 +135,8 @@ class GreeVersatiParamSwitch(GreeVersatiEntity, SwitchEntity):
 
     async def async_turn_on(self, **kwargs: object) -> None:
         """Set the parameter to 1."""
-        await self._client.async_set({self._param_key: 1})
-        await self.coordinator.async_request_refresh()
+        await _async_set_and_update(self, self._param_key, 1)
 
     async def async_turn_off(self, **kwargs: object) -> None:
         """Set the parameter to 0."""
-        await self._client.async_set({self._param_key: 0})
-        await self.coordinator.async_request_refresh()
+        await _async_set_and_update(self, self._param_key, 0)
