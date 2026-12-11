@@ -20,8 +20,6 @@ from .constants import (
     PARAM_AN_FRZZ_RUN_STA,
     PARAM_ELC_HE1_RUN_STA,
     PARAM_ELC_HE2_RUN_STA,
-    PARAM_FAST_HT_WTER,
-    PARAM_QUIET,
     PARAM_SY_AN_FRO_RUN_STA,
     PARAM_WAT_BOX_ELC_HE_RUN_STA,
 )
@@ -66,16 +64,6 @@ BINARY_SENSOR_DESCRIPTIONS: tuple[GreeVersatiBinarySensorDescription, ...] = (
         translation_key="antifreeze",
         param_key=PARAM_AN_FRZZ_RUN_STA,
         device_class=BinarySensorDeviceClass.RUNNING,
-    ),
-    GreeVersatiBinarySensorDescription(
-        key="fast_hot_water",
-        translation_key="fast_hot_water",
-        param_key=PARAM_FAST_HT_WTER,
-    ),
-    GreeVersatiBinarySensorDescription(
-        key="quiet_mode",
-        translation_key="quiet_mode",
-        param_key=PARAM_QUIET,
     ),
 )
 
