@@ -38,6 +38,23 @@ PARAM_ALL_ERR: Final = "AllErr"
 PARAM_MOD: Final = "Mod"
 PARAM_POW: Final = "Pow"
 
+# Water temperatures, encoded as Hi/Lo pairs: (Hi - 100) + Lo / 10
+PARAM_WAT_BOX_TEM_HI: Final = "WatBoxTemHi"
+PARAM_WAT_BOX_TEM_LO: Final = "WatBoxTemLo"
+PARAM_ALL_IN_WAT_TEM_HI: Final = "AllInWatTemHi"
+PARAM_ALL_IN_WAT_TEM_LO: Final = "AllInWatTemLo"
+PARAM_ALL_OUT_WAT_TEM_HI: Final = "AllOutWatTemHi"
+PARAM_ALL_OUT_WAT_TEM_LO: Final = "AllOutWatTemLo"
+
+# Run states (0 = off, non-zero = on)
+PARAM_WAT_BOX_ELC_HE_RUN_STA: Final = "WatBoxElcHeRunSta"
+PARAM_SY_AN_FRO_RUN_STA: Final = "SyAnFroRunSta"
+PARAM_ELC_HE1_RUN_STA: Final = "ElcHe1RunSta"
+PARAM_ELC_HE2_RUN_STA: Final = "ElcHe2RunSta"
+PARAM_AN_FRZZ_RUN_STA: Final = "AnFrzzRunSta"
+PARAM_FAST_HT_WTER: Final = "FastHtWter"
+PARAM_QUIET: Final = "Quiet"
+
 POLL_KEYS: Final[tuple[str, ...]] = (
     PARAM_HE_WAT_OUT_TEM_SET,
     PARAM_CO_WAT_OUT_TEM_SET,
@@ -46,6 +63,19 @@ POLL_KEYS: Final[tuple[str, ...]] = (
     PARAM_ALL_ERR,
     PARAM_MOD,
     PARAM_POW,
+    PARAM_WAT_BOX_TEM_HI,
+    PARAM_WAT_BOX_TEM_LO,
+    PARAM_ALL_IN_WAT_TEM_HI,
+    PARAM_ALL_IN_WAT_TEM_LO,
+    PARAM_ALL_OUT_WAT_TEM_HI,
+    PARAM_ALL_OUT_WAT_TEM_LO,
+    PARAM_WAT_BOX_ELC_HE_RUN_STA,
+    PARAM_SY_AN_FRO_RUN_STA,
+    PARAM_ELC_HE1_RUN_STA,
+    PARAM_ELC_HE2_RUN_STA,
+    PARAM_AN_FRZZ_RUN_STA,
+    PARAM_FAST_HT_WTER,
+    PARAM_QUIET,
 )
 
 SERVICE_SET_PARAM: Final = "set_param"
@@ -70,6 +100,7 @@ MODE_OPTIONS: Final[dict[str, int]] = {
 }
 
 PLATFORMS: Final[list[Platform]] = [
+    Platform.BINARY_SENSOR,
     Platform.NUMBER,
     Platform.SENSOR,
     Platform.SWITCH,
