@@ -76,6 +76,38 @@
       },
       "pow": {
         "name": "Power"
+      },
+      "water_tank_temperature": {
+        "name": "Water tank temperature"
+      },
+      "water_inlet_pe_temperature": {
+        "name": "Water inlet PE temperature"
+      },
+      "water_outlet_pe_temperature": {
+        "name": "Water outlet PE temperature"
+      }
+    },
+    "binary_sensor": {
+      "tank_heater": {
+        "name": "Tank heater"
+      },
+      "system_defrosting": {
+        "name": "System defrosting"
+      },
+      "backup_heater_1": {
+        "name": "Backup heater 1"
+      },
+      "backup_heater_2": {
+        "name": "Backup heater 2"
+      },
+      "antifreeze": {
+        "name": "Antifreeze"
+      },
+      "fast_hot_water": {
+        "name": "Fast hot water"
+      },
+      "quiet_mode": {
+        "name": "Quiet mode"
       }
     }
   }
